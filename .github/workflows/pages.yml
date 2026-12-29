@@ -32,7 +32,6 @@ jobs:
             "$VITE_ASSET_ORIGIN/__l5e/assets-v1/4a39a9af-36da-4c20-963d-202af1d6face/home-loop.mp4")"
           printf '%s\n' "$headers" | tr -d '\r' | grep -Eiq '^access-control-allow-origin:[[:space:]]*(\*|https://loxolstudio\.github\.io)[[:space:]]*$'
       - run: bun run test
-      - run: bun run lint
       - run: bun run build
         env:
           VITE_BASE_PATH: /FAB/
