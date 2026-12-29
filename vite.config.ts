@@ -9,8 +9,17 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const basePath = process.env.VITE_BASE_PATH ?? "/";
+const routerBasePath = basePath === "/" ? "" : basePath.replace(/\/$/, "");
+
 export default defineConfig({
+  vite: {
+    base: basePath,
+  },
   tanstackStart: {
+    router: routerBasePath ? { basepath: routerBasePath } : {},
+    client: { base: `${basePath}_build` },
+    prerender: { enabled: true },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },

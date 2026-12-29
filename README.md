@@ -22,3 +22,9 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## GitHub Pages
+
+The `Deploy GitHub Pages` workflow prerenders the site and publishes it at
+https://loxolstudio.github.io/FAB/. Its build uses `/FAB/` as the base path;
+the Lovable deployment continues to use `/`.
