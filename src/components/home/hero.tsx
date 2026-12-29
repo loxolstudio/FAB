@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 
 import hero from "@/assets/hero.jpg.asset.json";
 import homeLoop from "@/assets/home-loop.mp4.asset.json";
+import { getAssetUrl } from "@/lib/assets";
 import { business } from "@/lib/business";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +18,9 @@ const nav = [
   { href: "#prices", label: "Prices" },
   { href: "#contact", label: "Contact" },
 ] as const;
+
+const heroUrl = getAssetUrl(hero);
+const homeLoopUrl = getAssetUrl(homeLoop);
 
 export function SiteHeader() {
   const [solid, setSolid] = useState(false);
@@ -70,7 +74,7 @@ export function Hero() {
     <section id="top" className="relative isolate flex min-h-[40rem] flex-col justify-end overflow-hidden bg-ink text-ink-foreground touch-pan-y h-svh">
       <div className="absolute inset-0 -z-10">
         <img
-          src={hero.url}
+          src={heroUrl}
           alt="A red-brick semi-detached home with spotless windows and a freshly washed block-paved driveway"
           width={1792}
           height={1008}
@@ -80,7 +84,7 @@ export function Hero() {
         />
         <ClientOnly fallback={null}>
           <Suspense fallback={null}>
-            <GlassPane photoUrl={hero.url} videoUrl={homeLoop.url} paused={paused} />
+            <GlassPane photoUrl={heroUrl} videoUrl={homeLoopUrl} paused={paused} />
           </Suspense>
         </ClientOnly>
         <div

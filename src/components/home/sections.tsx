@@ -8,6 +8,7 @@ import gutters from "@/assets/gutters.jpg.asset.json";
 import hero from "@/assets/hero.jpg.asset.json";
 import roofline from "@/assets/roofline.jpg.asset.json";
 import windows from "@/assets/windows.jpg.asset.json";
+import { getAssetUrl } from "@/lib/assets";
 import { business, fullMonty, windowPackages } from "@/lib/business";
 import { cn } from "@/lib/utils";
 
@@ -75,31 +76,31 @@ const services = [
   {
     title: "Window cleaning",
     text: "Homes and commercial premises. Glass, frames and sills, left spotless.",
-    image: windows.url,
+    image: getAssetUrl(windows),
     alt: "A water-fed pole brush washing an upstairs window",
   },
   {
     title: "Gutter clearing & repairs",
     text: "Full gutter emptying, downpipe unblocking and leak fixes.",
-    image: gutters.url,
+    image: getAssetUrl(gutters),
     alt: "A gutter vacuum clearing a white gutter under a slate roof",
   },
   {
     title: "Fascia, soffit & cladding",
     text: "The whole roofline washed back to white.",
-    image: fascia.url,
+    image: getAssetUrl(fascia),
     alt: "A brush washing white fascia and soffit boards",
   },
   {
     title: "Driveway & patio jet washing",
     text: "Block paving and imprinted concrete pressure washed, kiln-dried re-sanding, resin soak-away cleaning and graffiti removal.",
-    image: driveway.url,
+    image: getAssetUrl(driveway),
     alt: "A pressure washer lifting moss from block paving",
   },
   {
     title: "Conservatory roofs",
     text: "Moss, algae and weathering safely removed from glass and polycarbonate.",
-    image: roofline.url,
+    image: getAssetUrl(roofline),
     alt: "A clean white conservatory with a glass roof",
   },
 ] as const;
@@ -221,8 +222,8 @@ export function Proof() {
       </div>
       <Reveal className="mt-10 lg:mt-16">
         <BeforeAfter
-          beforeSrc={drivewayBefore.url}
-          afterSrc={hero.url}
+          beforeSrc={getAssetUrl(drivewayBefore)}
+          afterSrc={getAssetUrl(hero)}
           beforeAlt="A weathered home with a moss-covered driveway and overgrown gutters"
           afterAlt="The same home with a spotless block-paved driveway and clear gutters"
         />
