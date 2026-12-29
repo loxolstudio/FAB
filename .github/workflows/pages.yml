@@ -23,6 +23,16 @@ jobs:
         with:
           bun-version: latest
       - run: bun install --frozen-lockfile
+      - name: Verify hero video can be loaded by GitHub Pages
+        env:
+          VITE_ASSET_ORIGIN: https://fabwindows.lovable.app
+        run: |
+          headers="$(curl --fail --silent --show-error --range 0-0 --dump-header - --output /dev/null \
+            --header 'Origin: https://loxolstudio.github.io' \
+            "$VITE_ASSET_ORIGIN/__l5e/assets-v1/4a39a9af-36da-4c20-963d-202af1d6face/home-loop.mp4")"
+          printf '%s\n' "$headers" | tr -d '\r' | grep -Eiq '^access-control-allow-origin:[[:space:]]*(\*|https://loxolstudio\.github\.io)[[:space:]]*$'
+      - run: bun run lint
+      - run: bun run test
       - run: bun run build
         env:
           VITE_BASE_PATH: /FAB/
