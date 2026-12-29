@@ -382,6 +382,7 @@ export default function GlassPane({ photoUrl, videoUrl, paused }: GlassPaneProps
       video.loop = true;
       video.playsInline = true;
       video.preload = "auto";
+      video.crossOrigin = "anonymous";
       video.src = videoUrl;
       videoRef.current = video;
       video.addEventListener(
